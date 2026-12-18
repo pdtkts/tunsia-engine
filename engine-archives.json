@@ -20,7 +20,7 @@
     "linux-x64",
     "linux-arm64"
   ],
-  "_updated": "2026-11-08",
+  "_updated": "2026-12-18",
   "_mirror": "Engine archives are mirrored to https://github.com/pdtkts/tunsia-engine (public, one release per Chromium build). Upstream's CDN keeps only ONE archive per platform key and overwrites it in place on every bump, so any build not captured in this repo is unrecoverable — 148/149/152/156 are all gone this way. Widevine stays on the upstream CDN key because its etags are byte-stable across engine bumps.",
   "shardx": {
     "_source": "Mirrored: https://github.com/pdtkts/tunsia-engine/releases/download/<tag>/<asset>. Upstream origin was the shared CDN key https://pub-e57a7c60f6934eb09a6600bf2fc59cdc.r2.dev/<key>, which holds only the CURRENT build behind each platform key.",
@@ -216,11 +216,51 @@
         "note": "no published linux-arm64 archive upstream"
       }
     },
+    "159.0.8154.58": {
+      "_note": "Current build (upstream runtime.json @ 959333e, v2.1.9, engine_build 1). Mirrored 2026-12-18 as release engine-159.0.8154.58; every etag was byte-verified against upstream's archives map at capture time and sha256 is of the archived bytes.",
+      "_android_chromium_version": "159.0.8154.58",
+      "_android_chromium_version_note": "Chrome for Android build of the same major, from upstream runtime.json @ 959333e (v2.1.9). A phone profile reports this instead of the desktop build.",
+      "windows-x64": {
+        "url": "https://github.com/pdtkts/tunsia-engine/releases/download/engine-159.0.8154.58/ShardX-Windows.zip",
+        "widevine_url": "https://pub-e57a7c60f6934eb09a6600bf2fc59cdc.r2.dev/ShardX-Widevine-Win.zip",
+        "etag": "c69d04a326f24a5786b743c6eeb11e90-25",
+        "sha256": "278f7e95fec71deec73a4de7c94f3ad5eb682f7713556603e28b6f594bc925cc",
+        "note": "mirrored from the shared CDN key; etag matches upstream runtime.json @ 959333e (engine_build 1)"
+      },
+      "macos-arm64": {
+        "url": "https://github.com/pdtkts/tunsia-engine/releases/download/engine-159.0.8154.58/ShardX-Mac-arm64.zip",
+        "widevine_url": "https://pub-e57a7c60f6934eb09a6600bf2fc59cdc.r2.dev/ShardX-Widevine-Mac-arm64.zip",
+        "etag": "e492c48771944145ad08af6f829e7295-20",
+        "sha256": "f29bdc2a1a403a652947239400d5d3c56c71bbfd053ac4e73b1cb22dd4e6ee6d",
+        "note": "mirrored from the shared CDN key; etag matches upstream runtime.json @ 959333e (engine_build 1)"
+      },
+      "macos-x64": {
+        "url": "",
+        "widevine_url": "",
+        "etag": "",
+        "sha256": "",
+        "note": "no published mac-x64 archive upstream"
+      },
+      "linux-x64": {
+        "url": "https://github.com/pdtkts/tunsia-engine/releases/download/engine-159.0.8154.58/ShardX-Linux.zip",
+        "widevine_url": "https://pub-e57a7c60f6934eb09a6600bf2fc59cdc.r2.dev/ShardX-Widevine-Linux.zip",
+        "etag": "3ae62ca3d812778ce2db636f253c8347-26",
+        "sha256": "163af4feeba112d1f935017b8fb388dedb045c5057f289640949afcae32f0fa5",
+        "note": "mirrored from the shared CDN key; etag matches upstream runtime.json @ 959333e (engine_build 1)"
+      },
+      "linux-arm64": {
+        "url": "",
+        "widevine_url": "",
+        "etag": "",
+        "sha256": "",
+        "note": "no published linux-arm64 archive upstream"
+      }
+    },
     "_fingerprints_archive": {
-      "_note": "Cross-platform fingerprint library zip (seeds the fingerprints dir). Version-independent in practice, but the build moves with the Chromium bump — this copy is the one matching the 157 engine. Mirrored 2026-11-06; the upstream key was still serving the same bytes at capture time. Unchanged by the build-3 re-cut and still served from the engine-157.0.8103.39 release.",
-      "url": "https://github.com/pdtkts/tunsia-engine/releases/download/engine-157.0.8103.39/ShardX-Fingerprints.zip",
-      "etag": "581bb1c58b8c12f38007916a61a222b7",
-      "sha256": "68b5f63ad4c290a99617d3628d99191e5def01f4082a8d1446c2bd6ab48cd1ff"
+      "_note": "Cross-platform fingerprint library zip (seeds the fingerprints dir). The build moves with the Chromium bump — this is the one matching the 159 engine, mirrored 2026-12-18 (upstream etag a5a9e0af…). The pin is a verified copy, not a ceiling: the launcher also reads the etag upstream advertises for this key in runtime.json and pulls the CDN copy when upstream has moved past the pin, so a library release never waits on a re-capture.",
+      "url": "https://github.com/pdtkts/tunsia-engine/releases/download/engine-159.0.8154.58/ShardX-Fingerprints.zip",
+      "etag": "a5a9e0af99109f7004ef2449dba44f03",
+      "sha256": "680d8e0dc771abc98d689bff0d7955a6501e344b270fc4c0e87762e286da8781"
     }
   },
   "gpm-chromium": {
@@ -230,47 +270,6 @@
         "url": "",
         "sha256": "",
         "note": "installed via GPM Login app; not downloadable standalone"
-      }
-    }
-  },
-  "zeroclaw": {
-    "_source": "GitHub releases https://github.com/zeroclaw-labs/zeroclaw/releases/download/<version>/<asset>. Pinned to the zeroclaw-labs/zeroclaw release ONLY (single official repo — impersonation notice, evidence-packet §3). sha256 is MANDATORY for this engine (fail-closed, unlike shardx): a version entry with a blank sha256 is not installable. This is the SHA-256 of the EXTRACTED main binary (`zeroclaw` / `zeroclaw.exe`), NOT of the archive asset — the archiver computes it from the unpacked release contents, and the installer's hash gate (`sha_digest` over the staged binary) verifies against exactly that value. Record the release tag in note.",
-    "0.8.7": {
-      "_note": "Current pinned zeroclaw release (workspace v0.8.7). Windows = .zip (manual path; install.sh ships .tar.gz for linux/macos).",
-      "windows-x64": {
-        "url": "https://github.com/zeroclaw-labs/zeroclaw/releases/download/v0.8.7/zeroclaw-x86_64-pc-windows-msvc.zip",
-        "widevine_url": "",
-        "etag": "",
-        "sha256": "5416dbe9d1fbcc9550777b446794c73716ad29ff1464d0f9c371ed594761713b",
-        "note": "zeroclaw-labs/zeroclaw v0.8.7, zeroclaw-x86_64-pc-windows-msvc.zip, SHA-256 of the extracted zeroclaw.exe binary"
-      },
-      "macos-arm64": {
-        "url": "https://github.com/zeroclaw-labs/zeroclaw/releases/download/v0.8.7/zeroclaw-aarch64-apple-darwin.tar.gz",
-        "widevine_url": "",
-        "etag": "",
-        "sha256": "499c4063a654e74b7376e27b2e54a1d7697df2ddef6b5faa9be45a8d0ad769f4",
-        "note": "zeroclaw-labs/zeroclaw v0.8.7, zeroclaw-aarch64-apple-darwin.tar.gz, SHA-256 of the extracted zeroclaw binary"
-      },
-      "macos-x64": {
-        "url": "https://github.com/zeroclaw-labs/zeroclaw/releases/download/v0.8.7/zeroclaw-x86_64-apple-darwin.tar.gz",
-        "widevine_url": "",
-        "etag": "",
-        "sha256": "de02069122783cbe5b9674eb965edd4ee3790c9742ddb6b74a79089fc56a39aa",
-        "note": "zeroclaw-labs/zeroclaw v0.8.7, zeroclaw-x86_64-apple-darwin.tar.gz, SHA-256 of the extracted zeroclaw binary"
-      },
-      "linux-x64": {
-        "url": "https://github.com/zeroclaw-labs/zeroclaw/releases/download/v0.8.7/zeroclaw-x86_64-unknown-linux-gnu.tar.gz",
-        "widevine_url": "",
-        "etag": "",
-        "sha256": "3fec5dec5f88f222ea0952ba5b2bedcf45f162618c7b00b0509a2bc45f9fa6d1",
-        "note": "zeroclaw-labs/zeroclaw v0.8.7, zeroclaw-x86_64-unknown-linux-gnu.tar.gz, SHA-256 of the extracted zeroclaw binary"
-      },
-      "linux-arm64": {
-        "url": "https://github.com/zeroclaw-labs/zeroclaw/releases/download/v0.8.7/zeroclaw-aarch64-unknown-linux-musl.tar.gz",
-        "widevine_url": "",
-        "etag": "",
-        "sha256": "f33279b7b42b54e56ea9dd1cc722e6d09e3c05533b6f70147d1f6d4dc204972f",
-        "note": "zeroclaw-labs/zeroclaw v0.8.7, zeroclaw-aarch64-unknown-linux-musl.tar.gz, SHA-256 of the extracted zeroclaw binary"
       }
     }
   }
